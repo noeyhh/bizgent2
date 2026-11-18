@@ -26,7 +26,7 @@
           th:style="|left:${c[0]}px;width:${c[1]}px|"></li>
       <li th:each="st, s : ${ { {'1', '목표 설정'}, {'2', 'AI 기획'}, {'3-1', '콘텐츠 설정'}, {'3-2', '이미지 설정'}, {'4', '시안 비교'}, {'5', '게시'} } }"
           th:with="state=${s.index == current ? 'current' : s.index < current ? 'done' : 'upcoming'}"
-          th:attr="aria-current=${state == 'current' ? 'step' : null}"
+          th:attr="aria-current=${state == 'current' ? 'step' : null},data-wizard-step=${st[0]}"
           class="absolute top-0 flex h-[72px] w-[130px] flex-col items-center" th:style="|left:${s.index * 154}px|"
           th:classappend="${st[0] == '3-2' and !draft.content.imageOn ? 'opacity-40' : ''}">
         <span class="f-bold flex h-[32px] items-center justify-center rounded-full text-[11px]"
