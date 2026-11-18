@@ -64,8 +64,6 @@ html {
 .nav-link,
 .nav-link::after,
 .carousel-arrow,
-.showcase-card,
-.showcase-card img,
 .link-hover {
   transition-duration: 180ms;
   transition-timing-function: ease;
@@ -111,40 +109,64 @@ html {
 
 .link-hover:hover { color: #D9643A; }
 
-/* 쇼케이스 카드: 4px 위로, 더 진한 그림자, 이미지 확대 */
-/* 랜딩 히어로 카드 5장 부채꼴: 아래가 잘린 카드, 가운데(c3)가 가장 크고 정면 */
-.hero-cards { position: relative; height: 360px; overflow: hidden; margin-inline: auto; max-width: 1200px; }
-.hero-card {
-  position: absolute; margin: 0; border: 6px solid #ffffff; border-radius: 22px; overflow: hidden;
-  background: #ffffff; box-shadow: 0 18px 40px -12px rgba(15, 23, 42, 0.35);
-  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+/* 랜딩 AI 제작 예시 갤러리: 기본은 가로 스와이프, [data-tilt]가 붙으면 기울어진 카드 */
+.tilt-stage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-inline: -24px;
+  padding: 12px calc(50% - 120px);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
 }
-.hero-card img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.hero-card::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(15, 23, 42, 0) 30%, rgba(15, 23, 42, 0.28) 100%); }
-.hero-card.c1 { left: 0; width: 27%; height: 380px; bottom: -110px; transform: rotate(-4deg); z-index: 1; }
-.hero-card.c2 { left: 17%; width: 24%; height: 350px; bottom: -110px; transform: rotate(2deg); z-index: 2; }
-.hero-card.c3 { left: 34%; width: 32%; height: 400px; bottom: -80px; transform: none; z-index: 5; }
-.hero-card.c4 { left: 59%; width: 24%; height: 350px; bottom: -110px; transform: rotate(-2deg); z-index: 3; }
-.hero-card.c5 { left: 73%; width: 27%; height: 380px; bottom: -110px; transform: rotate(4deg); z-index: 2; }
-@media (prefers-reduced-motion: no-preference) {
-  .hero-card:hover { transform: translateY(-8px) rotate(0deg); }
+.tilt-stage::-webkit-scrollbar { display: none; }
+.tilt-card {
+  position: relative;
+  flex-shrink: 0;
+  max-width: calc(100vw - 48px);
+  overflow: hidden;
+  scroll-snap-align: center;
+  border: 1px solid rgba(30, 30, 40, 0.14);
+  border-radius: 20px;
+  background: #FAF7F0;
+  box-shadow: 0 16px 38px rgba(30, 30, 40, 0.13);
 }
-@media (max-width: 768px) {
-  .hero-cards { height: 300px; }
-  .hero-card { display: none; }
-  .hero-card.c3 { display: block; left: 50%; width: min(88%, 420px); height: 340px; transform: translateX(-50%); }
+.tilt-card[data-ratio="portrait"] { width: 288px; height: 360px; }
+.tilt-card[data-ratio="square"] { width: 340px; height: 340px; }
+.tilt-card[data-ratio="tall"] { width: 270px; height: 360px; }
+.tilt-photo { filter: saturate(0.85) contrast(0.95) sepia(0.08) brightness(1.02); }
+.tilt-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.78' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.46'/%3E%3C/svg%3E");
 }
-@media (max-width: 768px) and (prefers-reduced-motion: no-preference) {
-  .hero-card.c3:hover { transform: translateX(-50%) translateY(-6px); }
+.tilt-overlay { opacity: 0; transition: opacity 200ms ease; }
+.tilt-card:hover .tilt-overlay,
+.tilt-card:focus-within .tilt-overlay,
+.tilt-stage:not([data-tilt]) .tilt-card[data-current] .tilt-overlay { opacity: 1; }
+@media (hover: none) {
+  .tilt-card[data-current] .tilt-overlay { opacity: 1; }
 }
-
-.showcase-card:hover,
-.showcase-card:focus-within {
-  transform: translateY(-4px);
-  box-shadow: 0 12px 28px rgba(30, 30, 40, 0.12);
+.tilt-stage[data-tilt] {
+  display: block;
+  height: 500px;
+  margin-inline: 0;
+  padding: 0;
+  overflow: hidden;
+  perspective: 1200px;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
 }
-.showcase-card:hover img,
-.showcase-card:focus-within img { transform: scale(1.03); }
+.tilt-stage[data-tilt]:active { cursor: grabbing; }
+.tilt-stage[data-tilt] .tilt-card {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  max-width: none;
+  transition: transform 160ms linear, opacity 180ms linear, box-shadow 180ms ease;
+  will-change: transform, opacity;
+}
 
 .carousel-arrow:hover {
   background-color: #ffffff;
@@ -154,11 +176,7 @@ html {
 @media (prefers-reduced-motion: reduce) {
   .btn-primary:not(:disabled):hover,
   .btn-primary:not(:disabled):active,
-  .btn-outline:not(:disabled):active,
-  .showcase-card:hover,
-  .showcase-card:focus-within,
-  .showcase-card:hover img,
-  .showcase-card:focus-within img {
+  .btn-outline:not(:disabled):active {
     transform: none;
   }
   .nav-link::after { transition: none; }
