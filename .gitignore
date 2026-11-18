@@ -66,3 +66,7 @@ desktop.ini
 
 # Gradle Wrapper jar는 커밋 (위 *.jar 규칙의 예외)
 !gradle/wrapper/gradle-wrapper.jar
+
+# 개인 시안 작업용 (커밋 제외)
+05_프로토타입/
+bizgent/
