@@ -283,8 +283,8 @@
 
   /* ---------- 선택 칩 ---------- */
   // <button data-chip aria-pressed="true|false"> 의 선택 모양을 바꾼다. (체크 아이콘은 [data-chip-check])
-  const CHIP_ON = ["f-semibold", "border-[#2563eb]", "bg-[#2563eb]", "text-white"];
-  const CHIP_OFF = ["f-medium", "border-[#d5dce7]", "bg-white", "text-[#667085]", "hover:bg-[#f7f9fc]"];
+  const CHIP_ON = ["f-semibold", "border-[#1E1E28]", "bg-[#F1E8DA]", "text-[#1E1E28]"];
+  const CHIP_OFF = ["f-medium", "border-[#d0d7e2]", "bg-white", "text-[#6B6A72]", "hover:bg-[#F4F1EA]"];
   BG.setChip = function (btn, on) {
     btn.setAttribute(btn.getAttribute("role") === "radio" ? "aria-checked" : "aria-pressed", String(on));
     btn.classList.remove(...(on ? CHIP_OFF : CHIP_ON));
