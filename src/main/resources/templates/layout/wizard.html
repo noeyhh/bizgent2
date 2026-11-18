@@ -6,23 +6,23 @@
 <html xmlns:th="http://www.thymeleaf.org" lang="ko" th:fragment="layout(title, content, scripts)">
 <head th:replace="~{fragments/common :: head(${title})}"></head>
 <body>
-<div class="flex min-h-screen flex-col bg-[#f7f9fc]" data-wizard
+<div class="flex min-h-screen flex-col bg-[#F4F1EA]" data-wizard
      th:with="showSummary=${step == '2' or step == '3-1' or step == '3-2' or step == '4'}">
-  <header class="sticky top-0 z-20 flex h-[104px] shrink-0 items-center justify-between border-b border-[#e5eaf1] bg-white px-[40px]">
+  <header class="sticky top-0 z-20 flex h-[104px] shrink-0 items-center justify-between border-b border-[rgba(30,30,40,0.15)] bg-white px-[40px]">
     <div class="flex h-[42px] w-[147px] items-center gap-[10px]">
-      <a th:href="@{/}" aria-label="캠페인 만들기 닫기" data-wizard-close class="flex size-[42px] shrink-0 items-center justify-center rounded-full bg-[#f7f9fc] hover:bg-[#eef1f5]">
+      <a th:href="@{/}" aria-label="캠페인 만들기 닫기" data-wizard-close class="flex size-[42px] shrink-0 items-center justify-center rounded-full border border-[rgba(30,30,40,0.15)] bg-white hover:bg-[#F4F1EA]">
         <img alt="" th:src="@{/assets/ee41f.svg}" class="size-[20px]">
       </a>
       <a th:href="@{/}" data-wizard-close class="flex items-center gap-[7px]">
-        <span th:replace="~{fragments/common :: logoMark('size-[26px] rounded-[8px]', 'f-bold text-[18px]')}"></span>
-        <span class="f-bold text-[16px] text-[#172033]">BizGent</span>
+        <span th:replace="~{fragments/common :: logoMark('size-[26px]', 'f-bold text-[18px]')}"></span>
+        <span class="f-bold text-[16px] tracking-[-0.04em] text-[#1E1E28]">bizgent</span>
       </a>
     </div>
 
     <!-- 단계 표시줄 -->
     <ol class="relative h-[72px] w-[900px] shrink-0" aria-label="캠페인 생성 단계" th:with="current=${stepIndex}">
       <li th:each="c, s : ${ { {81, 122}, {235, 116}, {395, 110}, {549, 116}, {697, 122} } }" aria-hidden="true"
-          class="absolute top-[15px] h-[2px]" th:classappend="${s.index < current ? 'bg-[#2563eb]' : 'bg-[#e5eaf1]'}"
+          class="absolute top-[15px] h-[2px]" th:classappend="${s.index < current ? 'bg-[#1E1E28]' : 'bg-[#D4D0C9]'}"
           th:style="|left:${c[0]}px;width:${c[1]}px|"></li>
       <li th:each="st, s : ${ { {'1', '목표 설정'}, {'2', 'AI 기획'}, {'3-1', '콘텐츠 설정'}, {'3-2', '이미지 설정'}, {'4', '시안 비교'}, {'5', '게시'} } }"
           th:with="state=${s.index == current ? 'current' : s.index < current ? 'done' : 'upcoming'}"
@@ -30,9 +30,9 @@
           class="absolute top-0 flex h-[72px] w-[130px] flex-col items-center" th:style="|left:${s.index * 154}px|"
           th:classappend="${st[0] == '3-2' and !draft.content.imageOn ? 'opacity-40' : ''}">
         <span class="f-bold flex h-[32px] items-center justify-center rounded-full text-[11px]"
-              th:classappend="${(st[0].length() > 1 ? 'w-[44px] ' : 'w-[32px] ') + (state == 'current' ? 'bg-[#2563eb] text-white' : state == 'done' ? 'border border-[#2563eb] bg-[#eaf2ff] text-[#1d4ed8]' : 'border border-[#e5e7eb] bg-white text-[#6b7280]')}"
+              th:classappend="${(st[0].length() > 1 ? 'w-[44px] ' : 'w-[32px] ') + (state == 'current' ? 'bg-[#1E1E28] text-white' : state == 'done' ? 'border border-[#1E1E28] bg-white text-[#1E1E28]' : 'border border-[#D4D0C9] bg-white text-[#9A989F]')}"
               th:text="${st[0]}">1</span>
-        <span class="mt-[12px] text-[13px] whitespace-nowrap" th:classappend="${state == 'upcoming' ? 'f-medium text-[#6b7280]' : 'f-bold text-[#1d4ed8]'}" th:text="${st[1]}"></span>
+        <span class="mt-[12px] text-[13px] whitespace-nowrap" th:classappend="${state == 'upcoming' ? 'f-medium text-[#9A989F]' : 'f-bold text-[#1E1E28]'}" th:text="${st[1]}"></span>
       </li>
     </ol>
     <div class="h-[42px] w-[147px]" aria-hidden="true"></div>
